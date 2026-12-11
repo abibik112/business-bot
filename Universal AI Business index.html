@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universal AI Business Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1f5f8;--card:#fff;--ink:#14212b;--mut:#5b6b78;--line:#d5dee5;--acc:#2457d6;--accI:#fff;--hi:#f2b134;--ok:#1d8a5b;--bad:#c23b3b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--card:#17232d;--ink:#e8eef3;--mut:#93a4b1;--line:#2b3b48;--acc:#6b93ff;--accI:#0f1820;--ok:#4cc38a;--bad:#ef7b7b}}
+:root[data-theme="dark"]{--bg:#0f1820;--card:#17232d;--ink:#e8eef3;--mut:#93a4b1;--line:#2b3b48;--acc:#6b93ff;--accI:#0f1820;--ok:#4cc38a;--bad:#ef7b7b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+.brand{font-weight:800;font-size:18px}.brand b{color:var(--acc)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:var(--acc);color:var(--accI);border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:800}h2{font-size:20px;margin:24px 0 8px}h3{margin:0 0 6px;font-size:16px}
+p.lead{color:var(--mut);max-width:62ch;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat{font-size:28px;font-weight:800;color:var(--acc)}
+.type{cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:14px;font:inherit}
+.type.on{border-color:var(--hi);box-shadow:inset 0 -4px 0 var(--hi)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:80px;resize:vertical}
+.btn{background:var(--acc);color:var(--accI);border:0;padding:9px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.err{color:var(--bad);font-size:13px;min-height:18px}.okm{color:var(--ok);font-size:13px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
+#msgs{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m{max-width:82%;padding:8px 12px;border-radius:12px}.m.u{align-self:flex-end;background:var(--acc);color:var(--accI)}
+.m.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}.m.f{border-color:var(--bad)}
+.row{display:flex;gap:8px}.row input{flex:1}
+.bar{height:14px;background:var(--acc);border-radius:4px;min-width:2px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--hi);color:#14212b;font-size:12px;font-weight:700}
+ul{padding-left:20px;margin:6px 0}svg text{font-family:inherit}
+.hero{background:var(--acc);color:var(--accI);border-radius:12px;padding:22px;margin-bottom:14px}.hero h1{margin:0 0 6px}.hero p{margin:2px 0;opacity:.92}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.slots{display:flex;flex-wrap:wrap;gap:6px}.slot{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer}.slot.on{background:var(--hi);color:#14212b;border-color:var(--hi)}.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+</style></head><body>
+<header><div class="brand">Universal AI <b>Business Bot</b></div><nav id="nav"></nav></header>
+<main>
+<button class="btn fab" id="fab" type="button">Ask the bot</button>
+<section id="salon"><div class="hero"><h1>Aiya Beauty Studio</h1><p>Hair, nails and skin care in Atyrau</p><p>Every day 10:00 to 19:00</p><p>Satpayev St 12, Atyrau. Rating 4.9 from 128 reviews</p><p style="margin-top:12px"><button class="btn" style="background:var(--hi);color:#14212b" id="heroBook" type="button">Book online</button></p></div>
+<h2>Services and prices</h2><div class="card" id="svcs"></div>
+<h2>Masters</h2><div class="grid" id="masters"></div>
+<h2 id="bk">Book an appointment</h2><div class="card"><form id="bForm" onsubmit="return false" novalidate>
+<label for="bS">Service</label><select id="bS"></select>
+<label for="bM">Master</label><select id="bM"></select>
+<label for="bD">Date</label><input type="date" id="bD">
+<label>Time (booked times are crossed out)</label><div class="slots" id="slots"></div>
+<label for="bN">Your name (2-40 characters)</label><input id="bN" maxlength="40">
+<label for="bP">Phone</label><input id="bP" placeholder="+7 701 123 45 67" maxlength="18" inputmode="tel">
+<div class="err" id="bErr" role="alert"></div><div class="okm" id="bOk" role="status"></div>
+<button class="btn" type="button" id="bGo">Confirm booking</button></form></div>
+<h2>Reviews (demo)</h2><div class="grid" id="revs"></div></section>
+<section id="book"><h1>Appointments (admin)</h1><p class="lead">All online bookings made on the Salon site page.</p><div class="grid" id="bStats"></div><h2>Booking list</h2><div class="card wrap"><table id="bTab"></table></div></section>
+<section id="home"><h1>A support bot for any small business, with no coding</h1>
+<p class="lead">Pick your business type, fill in your FAQs, test the bot in the simulator and watch the analytics. Everything is saved in your browser and works offline after loading.</p>
+<h2>1. Choose business type</h2><div class="grid" id="types"></div>
+<h2>Current stats</h2><div class="grid" id="homeStats"></div>
+<h2>Where each assessment descriptor is covered</h2><div class="card wrap"><table id="check"></table></div></section>
+
+<section id="kb"><h1>Input form: knowledge base</h1><p class="lead">Add the questions your customers ask. Keywords trigger the answer.</p>
+<div class="card"><form id="kbForm" onsubmit="return false" novalidate>
+<label for="kType">Business type</label><select id="kType"></select>
+<label for="kQ">Question (5–150 characters)</label><input id="kQ" maxlength="150">
+<label for="kK">Keywords, separated by commas (at least 1)</label><input id="kK" placeholder="hours, open, close" maxlength="100">
+<label for="kA">Answer (5–500 characters)</label><textarea id="kA" maxlength="500"></textarea>
+<div class="err" id="kErr" role="alert"></div>
+<button class="btn" id="kAdd" type="button">Save entry</button></form></div>
+<h2>Entries</h2><div class="card wrap"><table id="kTable"></table></div>
+<h2>Export configuration</h2><div class="card"><button class="btn g" id="exp" type="button">Show configuration</button> <button class="btn g" id="cp" type="button">Copy</button><textarea id="expT" readonly style="margin-top:8px;display:none"></textarea></div></section>
+
+<section id="chat"><h1>Output form: chat simulator</h1><p class="lead" id="chatInfo"></p>
+<div class="card"><div id="msgs" aria-live="polite"></div>
+<form class="row" id="cForm" style="margin-top:8px"><input id="cIn" placeholder="Type a customer message" aria-label="Customer message" maxlength="300" autocomplete="off"><button class="btn" type="submit">Send</button><button class="btn g" type="button" id="newC">New chat</button></form>
+<div class="err" id="cErr"></div><div class="okm" id="ctx"></div></div></section>
+
+<section id="stats"><h1>Output form: analytics</h1><p class="lead">Based on all saved conversations.</p>
+<div class="grid" id="sGrid"></div><h2>Interactions per day (last 7 days)</h2><div class="card" id="days"></div>
+<h2>Most frequent questions</h2><div class="card" id="top"></div>
+<h2>Conversation log</h2><div class="card wrap"><table id="log"></table></div>
+<button class="btn g" id="clr" type="button">Clear logs</button></section>
+
+<section id="db"><h1>Database design</h1><p class="lead">Seven entities in a relational model. Type names are generic SQL.</p>
+<h2>Entity Relationship Diagram (ERD)</h2><div class="card wrap" id="erd"></div>
+<h2>Relationships between tables</h2><div class="card"><ul>
+<li><b>BusinessType 1 : M KnowledgeEntry</b>. One business type (for example Beauty &amp; Wellness) owns many FAQ entries, but each entry belongs to one type. The foreign key KnowledgeEntry.type_id points to BusinessType.type_id.</li>
+<li><b>BusinessType 1 : M Conversation</b>. A bot of one type holds many chats; each chat is run by one type. Conversation.type_id is the foreign key.</li>
+<li><b>BusinessType 1 : M Service</b> and <b>BusinessType 1 : M Master</b>. A salon type offers many services and employs many masters (Service.type_id, Master.type_id).</li>
+<li><b>Service 1 : M Appointment</b> and <b>Master 1 : M Appointment</b>. A service or a master appears in many bookings, but each booking has exactly one service and one master (Appointment.service_id, Appointment.master_id).</li>
+<li><b>Conversation 1 : M Message</b>. A chat consists of many messages; every message belongs to exactly one chat (Message.conv_id).</li>
+<li><b>KnowledgeEntry 1 : M Message</b> (optional). One entry can be used to answer many bot messages. Message.entry_id is NULL when the bot used the fallback reply.</li></ul>
+<p>Primary keys (PK) identify each row uniquely. Foreign keys (FK) keep the data consistent: a message cannot exist without its conversation.</p></div>
+<h2>Data Dictionary</h2><div class="card wrap"><table id="dd"></table></div>
+<h2>Validation types used</h2><div class="card"><ul>
+<li><b>Presence check</b>: the field cannot be empty (question, answer, type name).</li>
+<li><b>Length check</b>: question 5–150, answer 5–500, message 1–300 characters.</li>
+<li><b>Range check</b>: hit_count and msg_count must be 0 or more.</li>
+<li><b>Format check</b>: keywords are letters, digits and commas; phone is +7 7XX XXX XX XX; dates use YYYY-MM-DD HH:MM.</li>
+<li><b>Lookup check</b>: sender is only "user" or "bot"; type_id must exist in BusinessType.</li>
+<li><b>Data type check</b>: IDs and counters are integers, flags are Boolean.</li></ul></div></section>
+
+<section id="bl"><h1>Benefits and limits of the future system</h1>
+<div class="grid"><div class="card"><h3>Benefits</h3><ul>
+<li>One application serves four business types through ready templates.</li>
+<li>Works offline after loading, with no subscription or server cost.</li>
+<li>Owners set it up with a simple form, without programming skills.</li>
+<li>The simulator lets staff test answers before customers see them.</li>
+<li>Analytics show the top questions, so the knowledge base can be improved.</li>
+<li>The bot answers 24/7 and gives consistent replies.</li>
+<li>Customers book online at any hour, and taken times are blocked automatically, so there are no double bookings.</li></ul></div>
+<div class="card"><h3>Limits</h3><ul>
+<li>The engine is keyword and rule based, so it does not understand free-form language.</li>
+<li>Data is stored locally in one browser, without cloud sync between devices.</li>
+<li>It is a simulator and is not yet connected to WhatsApp, Telegram or a website widget.</li>
+<li>Only English messages are matched in this version.</li>
+<li>Answers are only as good as the entries the owner adds.</li>
+<li>Bookings are stored in one browser, so a real salon would need a server and SMS reminders.</li></ul></div></div></section>
+
+<section id="req"><h1>Software and hardware requirements</h1>
+<div class="grid"><div class="card"><h3>Software</h3><ul>
+<li>Windows 10 or 11, macOS, Linux, Android or iOS</li>
+<li>Modern browser: Chrome, Edge, Firefox or Safari (latest two versions)</li>
+<li>JavaScript and local storage enabled</li>
+<li>For the planned desktop version: .NET Desktop Runtime</li>
+<li>For development: Visual Studio Code or Visual Studio</li></ul></div>
+<div class="card"><h3>Hardware</h3><ul>
+<li>Processor: dual-core 1.6 GHz or faster</li>
+<li>Memory: 4 GB RAM</li>
+<li>Storage: at least 150 MB free</li>
+<li>Screen: 1280×720 or higher</li>
+<li>Keyboard and mouse or touchscreen</li></ul></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),ESC=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TPL={food:{n:"Food Service",d:"Cafes, restaurants, bakeries",g:"Welcome! Ask about our menu, hours or delivery.",kb:[["What are your opening hours?","hours,open,close,time","We are open daily from 08:00 to 22:00."],["Do you offer delivery?","delivery,deliver,order","Yes, delivery is free for orders over 5000 KZT within 5 km."],["Do you have vegan options?","vegan,vegetarian,menu","Yes, our menu marks vegan dishes with a leaf icon."]]},
+retail:{n:"Retail",d:"Shops and online stores",g:"Hello! Ask about products, returns or payment.",kb:[["What is your return policy?","return,refund,exchange","You can return items within 14 days with a receipt."],["Which payment methods do you accept?","pay,payment,card,cash","We accept cash, bank cards and Kaspi QR."],["When are you open?","hours,open,close,time","Mon-Sat 10:00-20:00, Sunday 11:00-18:00."]]},
+serv:{n:"Services",d:"Repair, cleaning, consulting",g:"Hi! Ask about prices, booking or service areas.",kb:[["How much does a service cost?","price,cost,how much,rate","Prices start at 8000 KZT. Send us details for an exact quote."],["How can I book an appointment?","book,booking,appointment,schedule","Call us or leave your phone number and we will confirm within one hour."],["Which areas do you cover?","area,location,where,city","We work across Atyrau and nearby villages."]]},
+beauty:{n:"Beauty & Wellness",d:"Salons, spas, barbers",g:"Welcome! Ask about treatments, prices or booking.",kb:[["How much is a haircut?","haircut,hair,price,cost","Women: 6000 KZT. Men: 3500 KZT."],["Can I book online?","book,booking,appointment,reserve","Yes, tell us your preferred date and time and a master will confirm."],["Do you do manicure?","manicure,nails,nail,gel","Yes: classic manicure 4000 KZT, gel polish 6500 KZT."]]}};
+let S;const KEY="ubb-v1";
+function init(){const kb=[];let id=1;for(const t in TPL)TPL[t].kb.forEach(r=>kb.push({id:id++,t,q:r[0],k:r[1],a:r[2],h:0}));return{type:"food",kb,logs:[],conv:0,nid:id,last:null}}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.kb)S=init();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const PAGES=[["salon","Salon site"],["home","Dashboard"],["kb","Knowledge base"],["chat","Chat"],["stats","Analytics"],["book","Appointments"],["db","Database"],["bl","Benefits & limits"],["req","Requirements"]];
+$("#nav").innerHTML=PAGES.map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join("");
+function go(p){if(!PAGES.some(x=>x[0]===p))p="home";document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===p));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));try{location.hash=p}catch(e){}if(p==="salon")rSalon();if(p==="book")rBook();if(p==="home")rHome();if(p==="kb")rKb();if(p==="chat")rChat();if(p==="stats")rStats();window.scrollTo(0,0)}
+$("#nav").onclick=e=>{if(e.target.dataset.p)go(e.target.dataset.p)};addEventListener("hashchange",()=>go(location.hash.slice(1)));
+const now=()=>new Date().toISOString().slice(0,16).replace("T"," ");
+const users=()=>S.logs.filter(l=>l.s==="user");
+function rHome(){$("#types").innerHTML=Object.keys(TPL).map(t=>`<button class="type ${S.type===t?"on":""}" data-t="${t}"><h3>${TPL[t].n}</h3><span style="color:var(--mut)">${TPL[t].d}</span></button>`).join("");
+const u=users().length,m=S.logs.filter(l=>l.s==="bot"&&l.m).length;
+$("#homeStats").innerHTML=[["Active type",TPL[S.type].n],["Entries (this type)",S.kb.filter(e=>e.t===S.type).length],["Customer messages",u],["Success rate",u?Math.round(m/u*100)+"%":"-"]].map(x=>`<div class="card"><div style="color:var(--mut)">${x[0]}</div><div class="stat" style="font-size:${String(x[1]).length>8?20:28}px">${x[1]}</div></div>`).join("");
+const C=[["Task 1","Develops input form","Knowledge base","kb"],["Task 1","Develops output form","Chat and Analytics","chat"],["Task 1","Develops prototype of main page","Salon site and Dashboard","salon"],["Task 2","Creates an ERD","Database","db"],["Task 2","Creates relationships between entities","Database","db"],["Task 2","Indicates the attributes","Database","db"],["Task 2","Creates a Data Dictionary","Database","db"],["Task 2","Uses suitable data types","Database","db"],["Task 2","Defines validation types","Database","db"],["Task 2","Explains relationships between tables","Database","db"],["Task 3-4","Writes down benefits","Benefits & limits","bl"],["Task 3-4","Writes down limits","Benefits & limits","bl"],["Task 5","Defines software requirements","Requirements","req"],["Task 5","Defines hardware requirements","Requirements","req"]];
+$("#check").innerHTML="<tr><th>Task</th><th>Descriptor</th><th>Page</th></tr>"+C.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><a href="#${c[3]}">${c[2]}</a></td></tr>`).join("")}
+$("#types").onclick=e=>{const b=e.target.closest("[data-t]");if(b){S.type=b.dataset.t;save();rHome()}};
+function rKb(){$("#kType").innerHTML=Object.keys(TPL).map(t=>`<option value="${t}" ${t===S.type?"selected":""}>${TPL[t].n}</option>`).join("");
+const L=S.kb.filter(e=>e.t===$("#kType").value);
+$("#kTable").innerHTML="<tr><th>Question</th><th>Keywords</th><th>Answer</th><th>Used</th><th></th></tr>"+(L.length?L.map(e=>`<tr><td>${ESC(e.q)}</td><td>${ESC(e.k)}</td><td>${ESC(e.a)}</td><td>${e.h}</td><td><button class="btn g" data-d="${e.id}">Delete</button></td></tr>`).join(""):"<tr><td colspan=5>No entries yet. Add your first question above.</td></tr>")}
+$("#kType").onchange=()=>{S.type=$("#kType").value;save();rKb()};
+$("#kAdd").onclick=()=>{const q=$("#kQ").value.trim(),k=$("#kK").value.trim(),a=$("#kA").value.trim(),E=[];
+if(!q||!k||!a)E.push("Fill in the question, keywords and answer (presence check).");
+if(q&&(q.length<5||q.length>150))E.push("Question must be 5-150 characters (length check).");
+if(a&&(a.length<5||a.length>500))E.push("Answer must be 5-500 characters (length check).");
+if(k&&!/^[A-Za-z0-9 ]+(\s*,\s*[A-Za-z0-9 ]+)*$/.test(k))E.push("Keywords: letters and digits separated by commas (format check).");
+$("#kErr").textContent=E.join(" ");if(E.length)return;
+S.kb.push({id:S.nid++,t:$("#kType").value,q,k:k.replace(/\s*,\s*/g,","),a,h:0});save();["#kQ","#kK","#kA"].forEach(s=>$(s).value="");rKb()};
+$("#kTable").onclick=e=>{const id=e.target.dataset.d;if(id){S.kb=S.kb.filter(x=>x.id!=id);save();rKb()}};
+$("#exp").onclick=()=>{const t=$("#expT");t.style.display="block";t.value=JSON.stringify({businessType:S.type,entries:S.kb.filter(e=>e.t===S.type)},null,1);t.rows=8};
+$("#cp").onclick=async()=>{$("#exp").click();try{await navigator.clipboard.writeText($("#expT").value);$("#cp").textContent="Copied"}catch(e){$("#expT").select()}setTimeout(()=>$("#cp").textContent="Copy",1500)};
+function bubble(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e9}
+function rChat(){$("#chatInfo").textContent="Testing the "+TPL[S.type].n+" bot. Try: "+(S.kb.filter(e=>e.t===S.type)[0]||{q:"your question"}).q;$("#msgs").innerHTML="";bubble(TPL[S.type].g,"b");S.last=null;$("#ctx").textContent="";S.conv++;save()}
+function answer(text){const x=text.toLowerCase(),L=S.kb.filter(e=>e.t===S.type);let best=null,sc=0;
+if(/^(hi|hello|hey|salem|good (morning|day|evening))\b/.test(x))return{a:TPL[S.type].g,e:null,m:1};
+for(const e of L){let s=e.k.split(",").filter(k=>k.trim()&&x.includes(k.trim().toLowerCase())).length*2;
+s+=e.q.toLowerCase().match(/[a-z0-9]{4,}/g||[])?.filter(w=>x.includes(w)).length||0;if(s>sc){sc=s;best=e}}
+if(best&&sc>=2)return{a:best.a,e:best,m:1};
+const l=L.find(e=>e.id===S.last);if(l&&/\b(more|detail|details|that|it|why|really)\b/.test(x))return{a:"About \u201c"+l.q+"\u201d: "+l.a+" Please contact us if you need more help.",e:l,m:1};
+return{a:"Sorry, I do not have an answer for that yet. Please call us or ask another question.",e:null,m:0}}
+$("#cForm").onsubmit=ev=>{ev.preventDefault();const t=$("#cIn").value.trim();if(!t){$("#cErr").textContent="Type a message first (presence check).";return}$("#cErr").textContent="";$("#cIn").value="";
+bubble(t,"u");const r=answer(t);bubble(r.a,"b"+(r.m?"":" f"));
+S.logs.push({c:S.conv,s:"user",x:t,ts:now(),ty:S.type},{c:S.conv,s:"bot",x:r.a,ts:now(),m:r.m,e:r.e?r.e.id:null,q:r.e?r.e.q:null,ty:S.type});
+if(r.e){r.e.h++;S.last=r.e.id;$("#ctx").textContent="Context: last topic \u201c"+r.e.q+"\u201d"}save()};
+$("#newC").onclick=rChat;
+function rStats(){const U=users(),B=S.logs.filter(l=>l.s==="bot"),ok=B.filter(l=>l.m).length,td=now().slice(0,10);
+$("#sGrid").innerHTML=[["Total interactions",U.length],["Today",U.filter(l=>l.ts.startsWith(td)).length],["Success rate",U.length?Math.round(ok/U.length*100)+"%":"-"],["Unanswered",B.length-ok]].map(x=>`<div class="card"><div style="color:var(--mut)">${x[0]}</div><div class="stat">${x[1]}</div></div>`).join("");
+const D=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);D.push([d,U.filter(l=>l.ts.startsWith(d)).length])}const mx=Math.max(1,...D.map(d=>d[1]));
+$("#days").innerHTML=D.map(d=>`<div class="row" style="align-items:center;margin:4px 0"><span style="width:90px">${d[0].slice(5)}</span><div class="bar" style="width:${d[1]/mx*70}%"></div><b>${d[1]}</b></div>`).join("");
+const T={};B.filter(l=>l.q).forEach(l=>T[l.q]=(T[l.q]||0)+1);const tp=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=tp.length?tp[0][1]:1;
+$("#top").innerHTML=tp.length?tp.map(t=>`<div style="margin:6px 0">${ESC(t[0])} <span class="pill">${t[1]}</span><div class="bar" style="width:${t[1]/tm*70}%;margin-top:3px"></div></div>`).join(""):"No data yet. Chat with the bot in the simulator.";
+$("#log").innerHTML="<tr><th>Time</th><th>Chat</th><th>Sender</th><th>Message</th><th>Matched</th></tr>"+(S.logs.length?S.logs.slice(-40).reverse().map(l=>`<tr><td>${l.ts}</td><td>${l.c}</td><td>${l.s}</td><td>${ESC(l.x)}</td><td>${l.s==="bot"?(l.m?"yes":"no"):""}</td></tr>`).join(""):"<tr><td colspan=5>The log is empty.</td></tr>")}
+$("#clr").onclick=()=>{if(confirm("Delete all logs?")){S.logs=[];S.kb.forEach(e=>e.h=0);save();rStats()}};
+/* Salon */
+const SV=[[1,"Women’s haircut",6000,60,"hair"],[2,"Men’s haircut",3500,45,"hair"],[3,"Hair coloring",15000,150,"hair"],[4,"Classic manicure",4000,60,"nails"],[5,"Gel polish",6500,90,"nails"],[6,"Pedicure",7000,90,"nails"],[7,"Eyebrow shaping",2500,30,"face"],[8,"Facial cleansing",9000,75,"face"]];
+const MS=[[1,"Aigerim S.","hair",4.9],[2,"Ruslan K.","hair",4.8],[3,"Dana B.","nails",5.0],[4,"Madina T.","face",4.9]];
+const CAT={hair:"Hair",nails:"Nails",face:"Brows and face"},SLOTS=["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+const ld=(x=new Date())=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+let pick="";
+function rSalon(){$("#svcs").innerHTML=SV.map(s=>`<div class="svc"><div><b>${s[1]}</b><div style="color:var(--mut)">${CAT[s[4]]}, ${s[3]} min</div></div><div><b>${s[2]} KZT</b> <button class="btn g" data-b="${s[0]}" type="button">Book</button></div></div>`).join("");
+$("#masters").innerHTML=MS.map(m=>`<div class="card"><h3>${m[1]}</h3>${CAT[m[2]]}<div style="margin-top:6px"><span class="pill">★ ${m[3]}</span></div></div>`).join("");
+$("#revs").innerHTML=[["Aliya","Great haircut and very friendly. I booked in two minutes online.",5],["Marat","Clean place and no waiting. Ruslan knows his job.",5],["Zhanar","Gel polish lasted three weeks.",4]].map(r=>`<div class="card"><b>${r[0]}</b> <span class="pill">${"★".repeat(r[2])}</span><p>${r[1]}</p></div>`).join("");
+if(!$("#bS").options.length){$("#bS").innerHTML=SV.map(s=>`<option value="${s[0]}">${s[1]} (${s[2]} KZT)</option>`).join("");$("#bD").min=ld();$("#bD").value=ld()}fillM()}
+function fillM(){const s=SV.find(x=>x[0]==$("#bS").value);$("#bM").innerHTML=MS.filter(m=>m[2]===s[4]).map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("");pick="";rSlots()}
+const taken=(m,d,t)=>(S.ap||[]).some(a=>a.m==m&&a.d===d&&a.t===t&&a.st!=="Cancelled");
+function rSlots(){const d=$("#bD").value,m=$("#bM").value,n=new Date();$("#slots").innerHTML=SLOTS.map(t=>{const off=!d||(d===ld()&&+t.slice(0,2)<=n.getHours())||taken(m,d,t);return`<button type="button" class="slot ${pick===t?"on":""}" data-t="${t}" ${off?"disabled":""}>${t}</button>`}).join("")}
+$("#bS").onchange=fillM;$("#bM").onchange=$("#bD").onchange=()=>{pick="";rSlots()};
+$("#slots").onclick=e=>{if(e.target.dataset.t){pick=e.target.dataset.t;rSlots()}};
+$("#svcs").onclick=e=>{const b=e.target.dataset.b;if(b){$("#bS").value=b;fillM();$("#bk").scrollIntoView()}};
+$("#heroBook").onclick=()=>$("#bk").scrollIntoView();
+$("#fab").onclick=()=>{S.type="beauty";save();go("chat")};
+$("#bGo").onclick=()=>{const n=$("#bN").value.trim(),p=$("#bP").value.replace(/[\s-]/g,""),d=$("#bD").value,E=[];
+if(!d||d<ld())E.push("Choose today or a later date (range check).");if(!pick)E.push("Choose a time.");
+if(n.length<2||n.length>40)E.push("Name must be 2-40 characters (length check).");
+if(!/^(\+7|8)7\d{9}$/.test(p))E.push("Phone format: +7 701 123 45 67 (format check).");
+$("#bErr").textContent=E.join(" ");$("#bOk").textContent="";if(E.length)return;
+if(taken($("#bM").value,d,pick)){$("#bErr").textContent="This time was just taken. Choose another.";rSlots();return}
+S.ap=S.ap||[];const id=S.ap.reduce((a,x)=>Math.max(a,x.id),0)+1;
+S.ap.push({id,s:+$("#bS").value,m:+$("#bM").value,d,t:pick,n,p:"+7"+p.slice(-10),st:"Confirmed"});save();
+$("#bOk").textContent="Booked! Appointment #"+id+" on "+d+" at "+pick+". See you soon, "+n+".";pick="";$("#bN").value="";$("#bP").value="";rSlots()};
+function rBook(){const A=S.ap||[],T=ld(),ok=A.filter(a=>a.st!=="Cancelled");
+$("#bStats").innerHTML=[["All bookings",A.length],["Today",ok.filter(a=>a.d===T).length],["Upcoming",ok.filter(a=>a.d>=T).length],["Revenue",ok.reduce((s,a)=>s+SV.find(x=>x[0]===a.s)[2],0)+" KZT"]].map(x=>`<div class="card"><div style="color:var(--mut)">${x[0]}</div><div class="stat" style="font-size:${String(x[1]).length>8?20:28}px">${x[1]}</div></div>`).join("");
+$("#bTab").innerHTML="<tr><th>#</th><th>Date</th><th>Time</th><th>Client</th><th>Phone</th><th>Service</th><th>Master</th><th>Status</th><th></th></tr>"+(A.length?[...A].sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).map(a=>`<tr><td>${a.id}</td><td>${a.d}</td><td>${a.t}</td><td>${ESC(a.n)}</td><td>${a.p}</td><td>${SV.find(x=>x[0]===a.s)[1]}</td><td>${MS.find(x=>x[0]===a.m)[1]}</td><td>${a.st}</td><td>${a.st==="Cancelled"?"":`<button class="btn g" data-x="${a.id}" type="button">Cancel</button>`}</td></tr>`).join(""):"<tr><td colspan=9>No bookings yet. Make one on the Salon site page.</td></tr>")}
+$("#bTab").onclick=e=>{const id=e.target.dataset.x;if(id){S.ap.find(x=>x.id==id).st="Cancelled";save();rBook()}};
+/* Database */
+const ENT={BusinessType:[["type_id","PK","INTEGER","4","Presence, range","Auto number 1 or more"],["type_name","","VARCHAR","30","Presence, length","3-30 characters, e.g. Food Service"],["description","","VARCHAR","120","Length","0-120 characters"],["greeting","","VARCHAR","160","Presence, length","5-160 characters"],["fallback_msg","","VARCHAR","160","Presence, length","5-160 characters"]],
+KnowledgeEntry:[["entry_id","PK","INTEGER","6","Presence, range","Auto number 1 or more"],["type_id","FK","INTEGER","4","Lookup","Must exist in BusinessType"],["question","","VARCHAR","150","Presence, length","5-150 characters"],["keywords","","VARCHAR","100","Presence, format","Letters, digits, commas"],["answer","","VARCHAR","500","Presence, length","5-500 characters"],["created_at","","DATETIME","16","Format","YYYY-MM-DD HH:MM"],["hit_count","","INTEGER","6","Range","0 or more, default 0"]],
+Conversation:[["conv_id","PK","INTEGER","8","Presence, range","Auto number 1 or more"],["type_id","FK","INTEGER","4","Lookup","Must exist in BusinessType"],["started_at","","DATETIME","16","Presence, format","YYYY-MM-DD HH:MM"],["msg_count","","INTEGER","4","Range","0 or more"],["resolved","","BOOLEAN","1","Type check","True or False"]],
+Service:[["service_id","PK","INTEGER","4","Presence, range","Auto number 1 or more"],["type_id","FK","INTEGER","4","Lookup","Must exist in BusinessType"],["name","","VARCHAR","40","Presence, length","3-40 characters"],["price","","INTEGER","7","Range","500-100000 KZT"],["duration_min","","INTEGER","3","Range","15-240 minutes"]],
+Master:[["master_id","PK","INTEGER","4","Presence, range","Auto number 1 or more"],["type_id","FK","INTEGER","4","Lookup","Must exist in BusinessType"],["full_name","","VARCHAR","40","Presence, length","2-40 characters"],["specialty","","VARCHAR","30","Presence, lookup","Hair, Nails or Face"],["rating","","DECIMAL","3,1","Range","0.0-5.0"]],
+Appointment:[["appt_id","PK","INTEGER","8","Presence, range","Auto number 1 or more"],["service_id","FK","INTEGER","4","Lookup","Must exist in Service"],["master_id","FK","INTEGER","4","Lookup","Must exist in Master"],["client_name","","VARCHAR","40","Presence, length","2-40 characters"],["phone","","VARCHAR","12","Presence, format","+77XXXXXXXXX"],["appt_date","","DATE","10","Range, format","Today or later, YYYY-MM-DD"],["appt_time","","CHAR","5","Lookup","10:00 to 18:00, hourly"],["status","","VARCHAR","10","Lookup","Confirmed or Cancelled"]],
+Message:[["msg_id","PK","INTEGER","10","Presence, range","Auto number 1 or more"],["conv_id","FK","INTEGER","8","Lookup","Must exist in Conversation"],["entry_id","FK","INTEGER","6","Lookup","Optional: NULL if fallback used"],["sender","","VARCHAR","4","Lookup","Only user or bot"],["text","","VARCHAR","300","Presence, length","1-300 characters"],["sent_at","","DATETIME","16","Presence, format","YYYY-MM-DD HH:MM"],["matched","","BOOLEAN","1","Type check","True or False"]]};
+let dd="<tr><th>Table</th><th>Field</th><th>Key</th><th>Data type</th><th>Size</th><th>Validation</th><th>Rule / example</th></tr>";
+for(const t in ENT)ENT[t].forEach((f,i)=>dd+=`<tr><td>${i?"":"<b>"+t+"</b>"}</td>${f.map(v=>`<td>${v}</td>`).join("")}</tr>`);$("#dd").innerHTML=dd;
+const POS={BusinessType:[380,10],KnowledgeEntry:[20,10],Service:[740,10],Conversation:[20,210],Master:[380,210],Appointment:[740,210],Message:[20,380]};let sv=`<svg viewBox="-20 0 980 560" width="100%" style="min-width:820px" role="img" aria-label="ERD with seven entities">`;
+const W=200,box=(n)=>26+ENT[n].length*18;
+sv+=`<g fill="none" stroke="var(--mut)" stroke-width="1.6"><path d="M380 68H220"/><path d="M580 68H740"/><path d="M480 126V210"/><path d="M400 126L120 210"/><path d="M120 326V380"/><path d="M20 86H-6V470H20"/><path d="M840 126V210"/><path d="M580 268H740"/></g>`;
+sv+=`<g fill="var(--ink)" font-size="13" font-weight="700"><text x="366" y="62">1</text><text x="226" y="62">M</text><text x="586" y="62">1</text><text x="724" y="62">M</text><text x="486" y="142">1</text><text x="486" y="204">M</text><text x="406" y="142">1</text><text x="128" y="204">M</text><text x="128" y="342">1</text><text x="128" y="374">M</text><text x="4" y="80">1</text><text x="4" y="464">M</text><text x="846" y="142">1</text><text x="846" y="204">M</text><text x="586" y="262">1</text><text x="724" y="262">M</text></g>`;
+for(const n in ENT){const [x,y]=POS[n];sv+=`<rect x="${x}" y="${y}" width="${W}" height="${box(n)}" rx="6" fill="var(--card)" stroke="var(--acc)" stroke-width="2"/><rect x="${x}" y="${y}" width="${W}" height="26" rx="6" fill="var(--acc)"/><text x="${x+10}" y="${y+18}" fill="var(--accI)" font-weight="800" font-size="14">${n}</text>`;
+ENT[n].forEach((f,i)=>sv+=`<text x="${x+10}" y="${y+43+i*18}" font-size="12" fill="var(--ink)">${f[1]?"<tspan font-weight=\"800\" fill=\"var(--acc)\">"+f[1]+"</tspan> ":"     "}${f[0]} <tspan fill="var(--mut)">${f[2]}(${f[3]})</tspan></text>`)}
+$("#erd").innerHTML=sv+"</svg>";
+go(location.hash.slice(1)||"salon");
+</script></body></html>
